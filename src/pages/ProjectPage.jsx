@@ -4,7 +4,7 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import Tag from '../components/Tag'
 import ProjectImage from '../components/ProjectImage'
-import { NOT_AVAILABLE, projects } from '../data/content'
+import { NDA_NOTE, profile, projects } from '../data/content'
 
 function Block({ label, children }) {
   return (
@@ -56,11 +56,36 @@ export default function ProjectPage() {
         transition={{ delay: 0.3, duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
         className="mt-10"
       >
-        <ProjectImage image={project.images[0]} fit="contain" className="aspect-[16/9]" />
+        <ProjectImage
+          image={project.images[0]}
+          fit="contain"
+          className="aspect-[16/9]"
+          emptyLabel={project.nda ? 'Images under NDA' : undefined}
+        />
       </motion.div>
 
-      {project.unavailable ? (
-        <p className="mt-10 text-base">{NOT_AVAILABLE}.</p>
+      {project.nda ? (
+        <div className="mt-12 space-y-10">
+          <Block label="What I Did">
+            <ul className="space-y-3">
+              {project.whatIDid.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-[0.7em] h-px w-3 shrink-0 bg-crimson" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Block>
+          <Reveal className="border-t border-white/10 pt-6">
+            <p className="text-sm">{NDA_NOTE}</p>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-3 inline-block font-mono text-xs uppercase tracking-[0.15em] text-crimson-soft transition-colors hover:text-white"
+            >
+              Ask me about it →
+            </a>
+          </Reveal>
+        </div>
       ) : (
         <>
           {project.stats.length > 0 && (

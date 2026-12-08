@@ -10,6 +10,7 @@ export const profile = {
 }
 
 export const NOT_AVAILABLE = 'Not available yet'
+export const NDA_NOTE = 'Images not available (NDA) 😔 but I can talk briefly about it 💪🏾'
 
 export const navLinks = [
   { to: '/experience', label: 'Experience' },
@@ -22,16 +23,20 @@ export const experience = [
     company: 'Neuralink',
     logo: './logos/neuralink.png',
     role: 'Mechanical Engineering',
-    description: [NOT_AVAILABLE],
-    tags: [],
+    description: [
+      'Built a PCBA and thread imaging station, designed injection-molded trays for storage and shipping, and developed a rapid underfill curing station (lots of thermals and validation).',
+    ],
+    tags: ['Imaging', 'Injection Molding', 'Thermal Validation'],
     project: 'neuralink',
   },
   {
     company: 'Lila Sciences',
     logo: './logos/lila.png',
     role: 'Hardware Engineering',
-    description: [NOT_AVAILABLE],
-    tags: [],
+    description: [
+      'Made robotic pick and place more reliable by adding a sensor that catches failed picks and places, plus a vacuum suction fixture backed by tolerance stack-ups.',
+    ],
+    tags: ['Robotics', 'Sensing', 'Fixture Design'],
     project: 'lila-sciences',
   },
   {
@@ -205,20 +210,30 @@ export const projects = [
     id: 'neuralink',
     title: 'Neuralink',
     subtitle: 'Mechanical engineering',
-    summary: NOT_AVAILABLE,
-    unavailable: true,
-    tools: [],
+    summary: 'PCBA & thread imaging, injection-molded packaging trays, and a rapid underfill curing station.',
+    nda: true,
+    tools: ['Imaging', 'Injection Molding', 'Thermal Validation'],
     stats: [],
+    whatIDid: [
+      'Built a PCBA and thread imaging station.',
+      'Designed injection-molded packaging trays for storage and shipping.',
+      'Developed a rapid underfill curing station, with a lot of thermal design and validation.',
+    ],
     images: [],
   },
   {
     id: 'lila-sciences',
     title: 'Lila Sciences',
     subtitle: 'Hardware engineering',
-    summary: NOT_AVAILABLE,
-    unavailable: true,
-    tools: [],
+    summary: 'Made robotic pick & place more reliable with failure-detection sensing and a vacuum suction fixture.',
+    nda: true,
+    tools: ['Robotics', 'Sensing', 'Fixture Design', 'Tolerance Stacks'],
     stats: [],
+    whatIDid: [
+      'Integrated a sensor that detects failed picks and places, so errors get caught instead of silently passing.',
+      'Designed a vacuum suction fixture for the robot’s end effector.',
+      'Ran tolerance stack-ups to make sure every pick and place lands reliably.',
+    ],
     images: [],
   },
   {

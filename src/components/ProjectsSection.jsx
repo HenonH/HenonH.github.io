@@ -18,6 +18,7 @@ function FeaturedCard({ project, index }) {
         <div className="relative overflow-hidden">
           <ProjectImage
             image={project.images[0]}
+            emptyLabel={project.nda ? 'Images under NDA' : undefined}
             className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-crimson/0 transition-colors duration-500 group-hover:bg-crimson/10" />
@@ -63,7 +64,7 @@ export default function ProjectsSection() {
                 <h3 className="text-base font-semibold text-white transition-colors group-hover:text-crimson-soft sm:w-56 sm:shrink-0">
                   {p.title}
                 </h3>
-                <p className="flex-1 text-sm text-neutral-500">{p.unavailable ? p.summary : p.subtitle}</p>
+                <p className="flex-1 text-sm text-neutral-500">{p.summary}</p>
                 <span className="label hidden transition-transform duration-300 group-hover:translate-x-1 sm:block">→</span>
               </Link>
             </li>
