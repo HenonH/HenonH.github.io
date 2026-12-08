@@ -433,18 +433,25 @@ function deleteProject(p) {
 
 /* ---------- save / load ---------- */
 async function save() {
-  const r = await fetch(`${API}/content`, { method: 'PUT', body: JSON.stringify({ content: data, deletes: pendingDeletes }) })
+  const r = await fetch(`${API}/content`, { method: 'PUT', body: JSON.stringify({ content: data, deletes: pendingDeletes, base: version }) })
   const j = await r.json()
   if (!r.ok) { toast('Save failed: ' + j.error); return false }
-  pendingDeletes = []; setDirty(false); toast('Saved. The preview tab updates automatically.')
+  version = j.version; pendingDeletes = []; setDirty(false); toast('Saved. The preview tab updates automatically.')
   return true
 }
+async function load() {
+  const j = await (await fetch(`${API}/content`)).json()
+  if (j.version === version) return
+  data = j.content; version = j.version; pendingDeletes = []; setDirty(false); render()
+}
+let version = null
 $('#save').onclick = save
 $('#preview').onclick = () => window.open('/', 'portfolio-preview')
 window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save() } })
 window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault() })
 
-fetch(`${API}/content`).then((r) => r.json()).then((d) => { data = d; setDirty(false); render() })
+window.addEventListener('focus', () => { if (!dirty) load() })
+load()
 </script>
 </body>
 </html>

@@ -201,16 +201,8 @@
       "results": "The leg architecture is selected and the load cases are defined. I’m currently finalizing the linkage geometry and validating force models against the literature before prototyping. After that comes controls and firmware (Teensy, ESP32, or Raspberry Pi), with vision as a stretch goal. Inspired by Aaed Musa’s Impulse, Alex Hattori’s Stride, and ETH Zurich’s Ascento.",
       "images": [
         {
-          "src": "./projects/kosua/0.webp",
-          "caption": "Kosua CAD render"
-        },
-        {
           "src": "./projects/kosua/1.webp",
           "caption": "Leg & drive module"
-        },
-        {
-          "src": "./projects/kosua/2.webp",
-          "caption": "Early prototype"
         },
         {
           "src": "./projects/kosua/3.webp",
@@ -219,10 +211,6 @@
         {
           "src": "./projects/kosua/4.webp",
           "caption": "Leg concept"
-        },
-        {
-          "src": "./projects/kosua/5.webp",
-          "caption": "Subsystem breakdown"
         }
       ]
     },

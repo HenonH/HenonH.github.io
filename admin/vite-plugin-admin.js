@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, unlink, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -75,12 +75,17 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body))
 }
 
+const version = async () => String((await stat(CONTENT)).mtimeMs)
+
 const routes = {
-  'GET /api/content': async () => JSON.parse(await readFile(CONTENT, 'utf8')),
+  'GET /api/content': async () => ({ content: JSON.parse(await readFile(CONTENT, 'utf8')), version: await version() }),
 
   'PUT /api/content': async (req) => {
-    const { content, deletes = [] } = JSON.parse((await readBody(req, 5 * 1024 * 1024)).toString('utf8'))
+    const { content, deletes = [], base } = JSON.parse((await readBody(req, 5 * 1024 * 1024)).toString('utf8'))
     validate(content)
+    if (base !== (await version())) {
+      throw new Error('content.json changed outside this tab. Reload the editor (your unsaved edits will be lost).')
+    }
     const text = JSON.stringify(content, null, 2) + '\n'
     await writeFile(CONTENT, text)
     const removed = []
@@ -93,7 +98,7 @@ const routes = {
         /* already gone */
       }
     }
-    return { saved: true, removed }
+    return { saved: true, removed, version: await version() }
   },
 
   'POST /api/upload': async (req, url) => {
