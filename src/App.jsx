@@ -6,7 +6,7 @@ import Loader from './components/Loader'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ProjectPage from './pages/ProjectPage'
-import { AboutPage, ContactPage, ExperiencePage, HomePage, ProjectsPage } from './pages/Pages'
+import { ContactPage, ExperiencePage, HomePage, ProjectsPage } from './pages/Pages'
 
 let lenis
 
@@ -35,7 +35,6 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:id" element={<ProjectPage />} />

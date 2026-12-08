@@ -1,7 +1,8 @@
 import ImagePlaceholder from './ImagePlaceholder'
+import { NOT_AVAILABLE } from '../data/content'
 
 export default function ProjectImage({ image, fit = 'cover', className = '' }) {
-  if (!image) return <ImagePlaceholder label="Confidential" className={className} />
+  if (!image) return <ImagePlaceholder label={NOT_AVAILABLE} className={className} />
 
   return (
     <div className={`overflow-hidden bg-neutral-100 ${className}`}>

@@ -20,10 +20,10 @@ export default function Navbar() {
         scrolled || open ? 'border-b border-white/10 bg-ink/80 backdrop-blur-xl' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-18 max-w-6xl items-center justify-between px-6">
+      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
-          <img src="./logo-crimson.png" alt="" className="h-9 w-9" />
-          <span className="font-display text-lg tracking-tight text-white">
+          <img src="./logo-crimson.png" alt="" className="h-7 w-7" />
+          <span className="font-display text-sm tracking-tight text-white">
             {profile.firstName} {profile.lastName}
           </span>
         </Link>
@@ -34,7 +34,7 @@ export default function Navbar() {
               <NavLink
                 to={link.to}
                 className={({ isActive }) =>
-                  `relative block px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] transition-colors ${
+                  `relative block px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
                     isActive ? 'text-white' : 'text-neutral-500 hover:text-white'
                   }`
                 }
@@ -45,7 +45,7 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute inset-x-4 -bottom-0.5 h-px bg-crimson"
+                        className="absolute inset-x-3 -bottom-0.5 h-px bg-crimson"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
                     )}
@@ -84,7 +84,7 @@ export default function Navbar() {
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `font-display block py-3 text-3xl ${isActive ? 'text-crimson' : 'text-white'}`
+                    `font-display block py-2 text-xl ${isActive ? 'text-crimson' : 'text-white'}`
                   }
                 >
                   {link.label}

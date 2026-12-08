@@ -13,28 +13,29 @@ function FeaturedCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.8, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className={index === 0 ? 'md:col-span-2' : ''}
     >
       <Link to={`/projects/${project.id}`} className="group block">
         <div className="relative overflow-hidden">
           <ProjectImage
             image={project.images[0]}
-            className={`${index === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+            className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-crimson/0 transition-colors duration-500 group-hover:bg-crimson/10" />
         </div>
-        <div className="mt-5 flex items-baseline justify-between gap-4">
-          <h3 className="text-2xl font-semibold text-white transition-colors group-hover:text-crimson-soft">
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-semibold text-white transition-colors group-hover:text-crimson-soft">
             {project.title}
           </h3>
           <span className="label shrink-0 transition-transform duration-300 group-hover:translate-x-1">→</span>
         </div>
-        <p className="mt-2 leading-relaxed">{project.summary}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tools.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
+        <p className="mt-1 text-sm leading-relaxed">{project.summary}</p>
+        {project.tools.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.tools.map((t) => (
+              <Tag key={t}>{t}</Tag>
+            ))}
+          </div>
+        )}
       </Link>
     </motion.div>
   )
@@ -42,27 +43,27 @@ function FeaturedCard({ project, index }) {
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="projects" className="mx-auto max-w-5xl px-6 py-20">
       <SectionHeading>Projects</SectionHeading>
-      <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
         {featuredProjects.map((p, i) => (
           <FeaturedCard key={p.id} project={p} index={i} />
         ))}
       </div>
 
-      <Reveal className="mt-28">
-        <p className="label mb-6">Others</p>
+      <Reveal className="mt-20">
+        <p className="label mb-4">Others</p>
         <ul className="border-t border-white/10">
           {otherProjects.map((p) => (
             <li key={p.id} className="border-b border-white/10">
               <Link
                 to={`/projects/${p.id}`}
-                className="group flex flex-col gap-2 py-6 transition-colors sm:flex-row sm:items-center sm:gap-8"
+                className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-6"
               >
-                <h3 className="text-xl font-semibold text-white transition-colors group-hover:text-crimson-soft sm:w-64 sm:shrink-0">
+                <h3 className="text-base font-semibold text-white transition-colors group-hover:text-crimson-soft sm:w-56 sm:shrink-0">
                   {p.title}
                 </h3>
-                <p className="flex-1 text-neutral-500">{p.subtitle}</p>
+                <p className="flex-1 text-sm text-neutral-500">{p.unavailable ? p.summary : p.subtitle}</p>
                 <span className="label hidden transition-transform duration-300 group-hover:translate-x-1 sm:block">→</span>
               </Link>
             </li>

@@ -2,80 +2,53 @@ export const profile = {
   firstName: 'Henon',
   lastName: 'Hailu',
   role: 'Mechatronics Engineer',
-  tagline: 'I like working on cool challenging physical systems 😼',
+  tagline: 'I like working on cool things 😼',
+  intro: 'Mechatronics engineering at UWaterloo. Mostly robots, actuators, and other stuff that moves.',
   email: 'henon.hailu@uwaterloo.ca',
-  resume: './resume.pdf',
+  resume: null,
   photo: './me.jpg',
 }
 
+export const NOT_AVAILABLE = 'Not available yet'
+
 export const navLinks = [
-  { to: '/about', label: 'About' },
   { to: '/experience', label: 'Experience' },
   { to: '/projects', label: 'Projects' },
   { to: '/contact', label: 'Contact' },
 ]
 
-// Text wrapped in [[double brackets]] renders as a highlighted chip.
-export const about = [
-  'I build physical systems that move, carry load, and survive the real world. Studying [[mechatronics engineering]] at the [[University of Waterloo]].',
-  'I’m drawn to problems where the physics pushes back: seals at 80 m of depth, linkages that absorb every landing, rotors that flex under stall torque. My work sits at the intersection of [[mechanical design]], [[robotics]], and [[electromechanical systems]].',
-]
-
-export const highlights = [
-  'built a [[waterproof cycloidal actuator]] targeting 80 m depth and 6.65 N·m of output torque for under $200',
-  'designing [[Kosua]], a ~$500 wheeled bipedal robot that can roll, jump, and climb stairs',
-  'engineered the frame, downtube, and detachable battery for [[UW Electrium’s long-range e-bike]]',
-  'led a [[four-month battle bot competition]] for first-year engineering students at UWaterloo',
-]
-
 export const experience = [
   {
     company: 'Neuralink',
+    logo: './logos/neuralink.png',
     role: 'Mechanical Engineering',
-    period: '',
-    description: ['Mechanical hardware work for brain-computer interface development. Details are confidential, but I’m happy to talk about it.'],
-    tags: ['Precision Design', 'Prototyping'],
+    description: [NOT_AVAILABLE],
+    tags: [],
     project: 'neuralink',
   },
   {
     company: 'Lila Sciences',
+    logo: './logos/lila.png',
     role: 'Hardware Engineering',
-    period: '',
-    description: ['Electromechanical hardware for autonomous science. Details are confidential, but I’m happy to talk about it.'],
-    tags: ['Electromechanical', 'Automation'],
+    description: [NOT_AVAILABLE],
+    tags: [],
     project: 'lila-sciences',
   },
   {
     company: 'Formlabs',
+    logo: './logos/formlabs.png',
     role: 'Hardware Engineering Project',
-    period: '',
-    description: [
-      'Designed and built a motorized powder-coating linear stage that applies a uniform powder layer in a single pass for optical property measurements, replacing an error-prone, multi-pass manual process.',
-      'Owned it end to end: Onshape CAD, rail and leadscrew sizing, machining, and C++ firmware for programmable speed and stroke.',
-    ],
-    tags: ['Onshape', 'Machining', 'C++', 'Precision Motion'],
+    description: ['Built a motorized linear stage that spreads an even powder layer in one pass for optical testing.'],
+    tags: ['Onshape', 'Machining', 'C++'],
     project: 'formlabs',
   },
   {
     company: 'UW Electrium Mobility',
+    logo: './logos/electrium.png',
     role: 'Mechanical Design',
-    period: '',
-    description: [
-      'Owned a significant portion of the mechanical design for a long-range gravel and road e-bike: frame FEA, a seven-piece sheet-metal downtube, and a waterproof detachable 10s6p battery case.',
-      'Kept frame stresses at least 5× below yield and cut downtube material cost by ~20% through stock and waterjet-kerf planning.',
-    ],
-    tags: ['SolidWorks', 'ANSYS', 'Altium', 'GD&T'],
+    description: ['Frame, downtube, and detachable battery case for a long-range e-bike.'],
+    tags: ['SolidWorks', 'ANSYS', 'Altium'],
     project: 'electrium-ebike',
-  },
-  {
-    company: 'University of Waterloo',
-    role: 'Battle Bot Tournament Lead',
-    period: '',
-    description: [
-      'Led a four-month robotics competition where three first-year teams designed 1 kg, $100 combat robots, culminating in a final battle.',
-    ],
-    tags: ['Leadership', 'Robotics', 'Mentorship'],
-    project: 'battlebot',
   },
 ]
 
@@ -232,64 +205,21 @@ export const projects = [
     id: 'neuralink',
     title: 'Neuralink',
     subtitle: 'Mechanical engineering',
-    summary: 'Mechanical hardware for brain-computer interface development. Details available on request.',
-    confidential: true,
-    tools: ['Precision Design', 'Prototyping'],
+    summary: NOT_AVAILABLE,
+    unavailable: true,
+    tools: [],
     stats: [],
-    problem: 'Details of this work are confidential.',
-    whatIDid: ['Project details are available on request.'],
-    focus: ['Precision mechanical design', 'Rapid prototyping & testing'],
-    results: 'Happy to walk through this work in conversation. Reach out via email.',
     images: [],
   },
   {
     id: 'lila-sciences',
     title: 'Lila Sciences',
     subtitle: 'Hardware engineering',
-    summary: 'Electromechanical hardware for autonomous science. Details available on request.',
-    confidential: true,
-    tools: ['Electromechanical', 'Automation'],
+    summary: NOT_AVAILABLE,
+    unavailable: true,
+    tools: [],
     stats: [],
-    problem: 'Details of this work are confidential.',
-    whatIDid: ['Project details are available on request.'],
-    focus: ['Electromechanical systems', 'Lab automation hardware'],
-    results: 'Happy to walk through this work in conversation. Reach out via email.',
     images: [],
-  },
-  {
-    id: 'battlebot',
-    title: 'Battle Bot Tournament',
-    subtitle: 'Autonomous 1 kg combat robot & competition lead',
-    summary: 'Led a UWaterloo combat-robot competition and built an autonomous 1 kg bot with vision-based targeting.',
-    tools: ['SolidWorks', 'ANSYS', 'Altium', 'C++', 'Object Detection'],
-    stats: [
-      { value: '1 kg', label: 'Weight limit' },
-      { value: '$100', label: 'Budget per team' },
-      { value: '90%', label: 'Detection accuracy' },
-      { value: '−12%', label: 'Shell material' },
-    ],
-    problem:
-      'First-year students rarely get to build a complete robot end to end. I led a four-month competition at the University of Waterloo where three freshman teams designed 1 kg robots on a $100 budget, ending in a final battle.',
-    whatIDid: [
-      'Organized and ran the four-month competition through to the final battle.',
-      'Designed our robot: a differential drive with two DC motors on custom clamps plus a caster, and a 3 mm-clearance ramp that funnels opponents into a spinning weapon.',
-      'Iterated the BLDC weapon drivetrain (3:1 gearing) by lightening the weapon, raising the ratio, and adding a second motor. The real fix was upgrading to a stronger motor.',
-      'Verified with FEA that the axle and gears could take 30+ N impacts, topology-optimized the shell to remove 12% of its material, and made the ramp detachable so it prints separately.',
-      'Programmed an ESP32 for differential steering via PWM and ESC weapon control, and helped integrate camera-based object detection for autonomous targeting and obstacle avoidance.',
-      'Designed an ESP8266 remote (joystick, weapon potentiometer, USB-C charging) and a 14 × 13 mm Li-ion/LiPo charging module. V2 of the module adds NTC-thermistor temperature regulation.',
-    ],
-    focus: ['Impact-loaded drivetrains', 'FEA & topology optimization', 'Embedded control (ESP32)', 'PCB design'],
-    results:
-      'Delivered a competition-ready robot whose vision system detected enemy robots and obstacles with 90% accuracy. In hindsight, the axle was oversized because of incorrect force assumptions; making it 2–3 mm thinner would save weight and cost without hurting durability.',
-    images: img('battlebot', [
-      'Robot CAD',
-      'Assembled robot',
-      'Electronics integration',
-      'Axle FEA',
-      'Shell topology optimization',
-      'ESP8266 remote',
-      'Charging module PCB',
-    ]),
   },
   {
     id: 'wheelchair',
@@ -323,4 +253,4 @@ export const projects = [
 const byId = (ids) => ids.map((id) => projects.find((p) => p.id === id))
 
 export const featuredProjects = byId(['neuralink', 'marine-motors', 'kosua', 'electrium-ebike', 'formlabs'])
-export const otherProjects = byId(['lila-sciences', 'battlebot', 'wheelchair'])
+export const otherProjects = byId(['lila-sciences', 'wheelchair'])

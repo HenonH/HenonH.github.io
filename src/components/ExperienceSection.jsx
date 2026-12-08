@@ -6,40 +6,39 @@ import { experience } from '../data/content'
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="mx-auto max-w-3xl px-6 py-24">
+    <section id="experience" className="mx-auto max-w-3xl px-6 py-20">
       <SectionHeading>Experience</SectionHeading>
-      <div className="space-y-16">
+      <div className="space-y-10">
         {experience.map((job) => (
           <Reveal key={job.company}>
-            <article className="group">
-              <div className="flex items-start gap-5">
-                <div className="font-display flex h-14 w-14 shrink-0 items-center justify-center border border-white/10 bg-panel text-2xl text-crimson transition-colors duration-300 group-hover:border-crimson/50">
-                  {job.company[0]}
-                </div>
-                <div>
-                  <h3 className="text-2xl font-semibold text-white">{job.role}</h3>
-                  <span className="mt-1 inline-block bg-crimson/15 px-2 py-0.5 font-medium text-crimson-soft">
-                    {job.company}
-                  </span>
-                </div>
+            <article className="group flex gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border border-white/10 bg-panel transition-colors duration-300 group-hover:border-crimson/50">
+                <img src={job.logo} alt={`${job.company} logo`} className="h-full w-full object-contain" />
               </div>
-              {job.period && <p className="label mt-5">{job.period}</p>}
-              <div className="mt-5 space-y-4 text-lg leading-relaxed">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="text-base font-semibold text-white">{job.company}</h3>
+                  {job.project && (
+                    <Link
+                      to={`/projects/${job.project}`}
+                      className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 transition-colors hover:text-crimson"
+                    >
+                      Project →
+                    </Link>
+                  )}
+                </div>
+                <p className="text-sm text-crimson-soft">{job.role}</p>
                 {job.description.map((d) => (
-                  <p key={d}>{d}</p>
+                  <p key={d} className="mt-2 text-sm leading-relaxed">
+                    {d}
+                  </p>
                 ))}
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                {job.tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
-                {job.project && (
-                  <Link
-                    to={`/projects/${job.project}`}
-                    className="ml-auto font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 transition-colors hover:text-crimson"
-                  >
-                    View project →
-                  </Link>
+                {job.tags.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {job.tags.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </div>
                 )}
               </div>
             </article>

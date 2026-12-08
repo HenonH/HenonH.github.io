@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { profile } from '../data/content'
+import { NOT_AVAILABLE, profile } from '../data/content'
 import ImagePlaceholder from './ImagePlaceholder'
 
 export default function ProfilePhoto({ className = '' }) {
   const [missing, setMissing] = useState(false)
 
-  if (missing) return <ImagePlaceholder label="Photo coming soon" className={className} />
+  if (missing) return <ImagePlaceholder label={NOT_AVAILABLE} className={className} />
 
   return (
     <div className={`overflow-hidden border border-white/10 ${className}`}>

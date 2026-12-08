@@ -1,6 +1,6 @@
 export default function Tag({ children }) {
   return (
-    <span className="border border-crimson/30 bg-crimson/10 px-2.5 py-1 font-mono text-xs text-crimson-soft">
+    <span className="border border-crimson/30 bg-crimson/10 px-2 py-0.5 font-mono text-[11px] text-crimson-soft">
       {children}
     </span>
   )

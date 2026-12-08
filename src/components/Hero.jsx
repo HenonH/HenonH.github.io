@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import SplitText from './SplitText'
 import ProfilePhoto from './ProfilePhoto'
-import { profile } from '../data/content'
+import Button from './Button'
+import { NOT_AVAILABLE, profile } from '../data/content'
 
 const fade = (delay) => ({
   initial: { opacity: 0, y: 16, filter: 'blur(6px)' },
@@ -11,35 +12,42 @@ const fade = (delay) => ({
 
 export default function Hero() {
   return (
-    <section className="mx-auto grid min-h-[92vh] max-w-6xl items-center gap-12 px-6 pb-16 pt-32 md:grid-cols-[1.3fr_1fr]">
+    <section className="mx-auto grid min-h-[85vh] max-w-5xl items-center gap-10 px-6 pb-12 pt-28 md:grid-cols-[1.4fr_1fr]">
       <div>
         <h1
-          aria-label={`${profile.firstName} ${profile.lastName}, mechatronics and robotics engineer`}
+          aria-label={`${profile.firstName} ${profile.lastName}`}
           className="font-display text-white"
-          style={{ fontSize: 'clamp(4rem, 12vw, 9.5rem)' }}
+          style={{ fontSize: 'clamp(2.75rem, 7vw, 5.25rem)' }}
         >
           <SplitText text={profile.firstName} />
           <br />
-          <span className="flex flex-wrap items-end gap-x-5">
-            <SplitText text={profile.lastName} delay={0.25} className="text-crimson" />
-            <motion.span
-              {...fade(0.7)}
-              className="mb-3 font-mono text-xs font-normal normal-case leading-relaxed tracking-[0.2em] text-neutral-500 sm:text-sm"
-            >
-              MECHATRONICS &<br />ROBOTICS ENGINEER
-            </motion.span>
-          </span>
+          <SplitText text={profile.lastName} delay={0.25} className="text-crimson" />
         </h1>
 
-        <motion.p {...fade(0.85)} className="mt-10 max-w-md text-xl text-neutral-300">
+        <motion.p {...fade(0.7)} className="label mt-4">
+          Mechatronics & Robotics Engineer
+        </motion.p>
+
+        <motion.p {...fade(0.85)} className="mt-8 text-lg text-white">
           {profile.tagline}
         </motion.p>
+        <motion.p {...fade(0.95)} className="mt-2 max-w-md text-base">
+          {profile.intro}
+        </motion.p>
+
+        <motion.div {...fade(1.05)} className="mt-8 flex flex-wrap gap-3">
+          <Button to="/projects" variant="solid">Projects</Button>
+          <Button href={profile.resume} target="_blank" rel="noreferrer" disabledLabel={NOT_AVAILABLE}>
+            Resume
+          </Button>
+        </motion.div>
       </div>
 
       <motion.div
         initial={{ opacity: 0, clipPath: 'inset(100% 0 0 0)' }}
         animate={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
         transition={{ duration: 1.2, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
+        className="mx-auto w-full max-w-xs md:max-w-none"
       >
         <ProfilePhoto className="aspect-[4/5] w-full" />
       </motion.div>
