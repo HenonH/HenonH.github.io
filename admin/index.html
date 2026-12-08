@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio Editor</title>
+<link rel="icon" href="/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" />
+<style>
+  :root {
+    --bg: #050505; --panel: #0e0e0e; --panel2: #151515; --line: rgba(255,255,255,.1);
+    --text: #d4d4d4; --muted: #737373; --white: #fff; --crimson: #dc143c; --soft: #ff4d6d;
+    --mono: 'DM Mono', ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 'Bricolage Grotesque', system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+    background: rgba(5,5,5,.92); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  header::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 2px; background: var(--crimson); }
+  header img { height: 26px; }
+  header h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; color: var(--white); }
+  #status { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; color: var(--muted); }
+  #status.dirty { color: var(--soft); }
+  .spacer { flex: 1; }
+  .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 51px); }
+  nav { border-right: 1px solid var(--line); padding: 16px 10px; position: sticky; top: 51px; height: calc(100vh - 51px); overflow: auto; }
+  nav .group { font: 10px var(--mono); text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin: 18px 10px 6px; }
+  nav button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 2px solid transparent;
+    color: var(--text); padding: 6px 10px; font: inherit; cursor: pointer; }
+  nav button:hover { color: var(--white); }
+  nav button.active { border-left-color: var(--crimson); color: var(--white); background: var(--panel); }
+  nav button .nda { font: 9px var(--mono); color: var(--soft); margin-left: 6px; }
+  main { padding: 28px 32px 80px; max-width: 980px; }
+  h2 { margin: 0 0 4px; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; color: var(--white); }
+  .hint { color: var(--muted); font-size: 12px; margin: 0 0 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); padding: 18px; margin-bottom: 14px; }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .card-head strong { color: var(--white); flex: 1; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; }
+  label > span { display: block; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); margin-bottom: 5px; }
+  label > small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+  input[type=text], input[type=email], textarea, select {
+    width: 100%; background: var(--bg); color: var(--white); border: 1px solid var(--line); padding: 8px 10px; font: inherit; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--crimson); }
+  textarea { resize: vertical; min-height: 70px; }
+  .check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .check span { margin: 0; }
+  button.btn { background: none; border: 1px solid rgba(255,255,255,.25); color: var(--white); padding: 7px 14px; cursor: pointer;
+    font: 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
+  button.btn:hover { border-color: var(--crimson); color: var(--soft); }
+  button.btn.solid { background: var(--crimson); border-color: var(--crimson); }
+  button.btn.solid:hover { background: var(--soft); color: var(--white); }
+  button.btn:disabled { opacity: .4; cursor: not-allowed; }
+  button.icon { background: none; border: 1px solid var(--line); color: var(--muted); width: 28px; height: 28px; cursor: pointer; font-size: 13px; }
+  button.icon:hover { color: var(--white); border-color: var(--crimson); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .thumb { width: 64px; height: 64px; object-fit: contain; background: var(--panel2); border: 1px solid var(--line); }
+  .photo { width: 140px; height: 175px; object-fit: cover; background: var(--panel2); border: 1px solid var(--line); }
+  .images { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .img-card { background: var(--bg); border: 1px solid var(--line); }
+  .img-card.cover { border-color: var(--crimson); }
+  .img-card img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #111; display: block; }
+  .img-card .body { padding: 8px; }
+  .img-card input { font-size: 12px; padding: 5px 7px; }
+  .img-card .row { margin-top: 6px; gap: 4px; }
+  .badge { font: 9px var(--mono); letter-spacing: .15em; text-transform: uppercase; color: var(--soft); }
+  .drop { border: 1px dashed rgba(255,255,255,.25); padding: 22px; text-align: center; color: var(--muted); cursor: pointer;
+    font: 11px var(--mono); text-transform: uppercase; letter-spacing: .15em; }
+  .drop.over, .drop:hover { border-color: var(--crimson); color: var(--soft); }
+  .stat { display: grid; grid-template-columns: 1fr 2fr 28px; gap: 8px; margin-bottom: 6px; }
+  .order { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .order ul { list-style: none; margin: 0; padding: 0; }
+  .order li { display: flex; align-items: center; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .order li span { flex: 1; color: var(--white); }
+  pre { background: var(--bg); border: 1px solid var(--line); padding: 12px; white-space: pre-wrap; font: 12px var(--mono); color: var(--text); max-height: 320px; overflow: auto; }
+  .warn { border-left: 2px solid var(--crimson); padding: 8px 12px; background: rgba(220,20,60,.08); margin-bottom: 14px; }
+  #toast { position: fixed; bottom: 20px; right: 20px; background: var(--panel2); border: 1px solid var(--crimson); padding: 10px 14px;
+    font: 12px var(--mono); opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none; z-index: 9; }
+  #toast.show { opacity: 1; transform: none; }
+  a { color: var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo-crimson.png" alt="" />
+  <h1>Portfolio Editor</h1>
+  <span id="status">Loading…</span>
+  <span class="spacer"></span>
+  <button class="btn" id="preview">Open site ↗</button>
+  <button class="btn solid" id="save">Save</button>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<input type="file" id="picker" hidden />
+
+<script>
+const API = '/__admin/api'
+let data = null
+let view = { page: 'profile', id: null }
+let dirty = false
+let pendingDeletes = []
+
+const $ = (s) => document.querySelector(s)
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v)
+    else if (k === 'class') el.className = v
+    else if (k === 'value') el.value = v
+    else if (k === 'checked') el.checked = v
+    else el.setAttribute(k, v === true ? '' : v)
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid))
+  return el
+}
+const toast = (msg) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600) }
+const setDirty = (v = true) => { dirty = v; const s = $('#status'); s.textContent = v ? '● Unsaved changes' : 'All changes saved'; s.classList.toggle('dirty', v) }
+const srcUrl = (src) => (src ? '/' + src.replace(/^\.\//, '') : '')
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5)
+const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]] }
+
+/* ---------- field builders (typing never re-renders, so focus is kept) ---------- */
+function text(lbl, obj, key, opts = {}) {
+  const input = h(opts.area ? 'textarea' : 'input', {
+    type: opts.area ? null : 'text', value: obj[key] ?? '', rows: opts.rows, placeholder: opts.placeholder,
+    oninput: (e) => { obj[key] = e.target.value; setDirty(); opts.after?.() },
+  })
+  return h('label', { class: opts.full ? 'full' : '' }, h('span', {}, lbl), input, opts.help && h('small', {}, opts.help))
+}
+function list(lbl, obj, key, opts = {}) {
+  const sep = opts.comma ? ', ' : '\n'
+  const input = h(opts.comma ? 'input' : 'textarea', {
+    type: opts.comma ? 'text' : null, rows: opts.rows || 4, value: (obj[key] || []).join(sep),
+    oninput: (e) => {
+      obj[key] = e.target.value.split(opts.comma ? ',' : '\n').map((s) => s.trim()).filter(Boolean)
+      setDirty()
+    },
+  })
+  return h('label', { class: opts.full === false ? '' : 'full' }, h('span', {}, lbl), input,
+    h('small', {}, opts.comma ? 'Comma-separated' : 'One item per line'))
+}
+
+/* ---------- uploads ---------- */
+function pickFiles(accept, multiple) {
+  return new Promise((resolve) => {
+    const p = $('#picker')
+    p.value = ''; p.accept = accept; p.multiple = !!multiple
+    p.onchange = () => resolve([...p.files])
+    p.click()
+  })
+}
+async function toWebp(file, maxDim) {
+  if (!/^image\/(png|jpe?g|webp|bmp)$/.test(file.type)) return { blob: file, ext: file.name.split('.').pop().toLowerCase() }
+  const bmp = await createImageBitmap(file)
+  const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height))
+  const c = document.createElement('canvas')
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale)
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height)
+  const blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.85))
+  return { blob, ext: 'webp' }
+}
+async function upload(blob, rel) {
+  const r = await fetch(`${API}/upload?path=${encodeURIComponent(rel)}`, { method: 'POST', body: blob })
+  const j = await r.json()
+  if (!r.ok) throw new Error(j.error)
+  return j.src
+}
+async function uploadImage(file, dir, maxDim, base) {
+  const { blob, ext } = await toWebp(file, maxDim)
+  return upload(blob, `${dir ? dir + '/' : ''}${base || uid()}.${ext}`)
+}
+const caption = (name) => name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim()
+function dropZone(label, onFiles) {
+  const z = h('div', { class: 'drop' }, label)
+  z.onclick = async () => onFiles(await pickFiles('image/*', true))
+  z.ondragover = (e) => { e.preventDefault(); z.classList.add('over') }
+  z.ondragleave = () => z.classList.remove('over')
+  z.ondrop = (e) => { e.preventDefault(); z.classList.remove('over'); onFiles([...e.dataTransfer.files].filter((f) => f.type.startsWith('image/'))) }
+  return z
+}
+function forget(src) { if (src && src.startsWith('./')) pendingDeletes.push(src.slice(2)) }
+
+/* ---------- navigation ---------- */
+function renderNav() {
+  const nav = $('#nav'); nav.innerHTML = ''
+  const item = (label, page, id, extra) => h('button', {
+    class: view.page === page && view.id === id ? 'active' : '',
+    onclick: () => { view = { page, id }; render() },
+  }, label, extra)
+  nav.append(
+    h('div', { class: 'group' }, 'Site'),
+    item('Profile', 'profile'), item('Experience', 'experience'), item('Project order', 'order'),
+    h('div', { class: 'group' }, 'Projects'),
+    ...data.projects.map((p) => item(p.title || p.id, 'project', p.id, p.nda && h('span', { class: 'nda' }, 'NDA'))),
+    h('button', { onclick: addProject, style: 'color:var(--soft)' }, '+ New project'),
+    h('div', { class: 'group' }, 'Publish'),
+    item('Commit & push', 'publish'),
+  )
+}
+function render() {
+  renderNav()
+  const main = $('#main'); main.innerHTML = ''
+  const pages = { profile: pageProfile, experience: pageExperience, project: pageProject, order: pageOrder, publish: pagePublish }
+  main.append(...[pages[view.page]()].flat())
+  window.scrollTo(0, 0)
+}
+
+/* ---------- pages ---------- */
+function pageProfile() {
+  const p = data.profile
+  const photo = h('img', { class: 'photo', src: srcUrl(p.photo), onerror: (e) => (e.target.style.opacity = 0.2) })
+  return [
+    h('h2', {}, 'Profile'), h('p', { class: 'hint' }, 'Name, intro, photo and resume shown on the home page.'),
+    h('div', { class: 'card grid' },
+      text('First name', p, 'firstName'), text('Last name', p, 'lastName'),
+      text('Role', p, 'role'), text('Email', p, 'email'),
+      text('Tagline', p, 'tagline', { full: true }),
+      text('Intro', p, 'intro', { area: true, full: true, rows: 3 }),
+    ),
+    h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('strong', {}, 'Photo')),
+      h('div', { class: 'row' }, photo,
+        h('div', {},
+          h('button', { class: 'btn', onclick: async () => {
+            const [f] = await pickFiles('image/*'); if (!f) return
+            const old = p.photo
+            p.photo = await uploadImage(f, '', 1400, 'me-' + uid())
+            if (old !== p.photo) forget(old)
+            setDirty(); render(); toast('Photo uploaded')
+          } }, 'Upload photo'),
+          h('p', { class: 'hint', style: 'margin-top:8px' }, 'Shown in black & white until hover. Resized to 1400px.'),
+        )),
+    ),
+    h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('strong', {}, 'Resume')),
+      h('div', { class: 'row' },
+        h('span', {}, p.resume ? h('a', { href: srcUrl(p.resume), target: '_blank' }, 'resume.pdf ↗') : 'Shows "Not available yet"'),
+        h('button', { class: 'btn', onclick: async () => {
+          const [f] = await pickFiles('application/pdf'); if (!f) return
+          p.resume = await upload(f, 'resume.pdf'); setDirty(); render(); toast('Resume uploaded')
+        } }, p.resume ? 'Replace PDF' : 'Upload PDF'),
+        p.resume && h('button', { class: 'btn', onclick: () => { forget(p.resume); p.resume = null; setDirty(); render() } }, 'Remove'),
+      ),
+    ),
+  ]
+}
+
+function pageExperience() {
+  const xs = data.experience
+  const projectOpts = (sel) => [h('option', { value: '' }, '— none —'),
+    ...data.projects.map((p) => h('option', { value: p.id, selected: p.id === sel }, p.title))]
+  return [
+    h('h2', {}, 'Experience'), h('p', { class: 'hint' }, 'Top to bottom is the order shown on the site.'),
+    ...xs.map((x, i) => {
+      const logo = h('img', { class: 'thumb', src: srcUrl(x.logo) })
+      return h('div', { class: 'card' },
+        h('div', { class: 'card-head' },
+          logo, h('strong', {}, x.company || 'New experience'),
+          h('button', { class: 'icon', title: 'Move up', onclick: () => { move(xs, i, -1); setDirty(); render() } }, '↑'),
+          h('button', { class: 'icon', title: 'Move down', onclick: () => { move(xs, i, 1); setDirty(); render() } }, '↓'),
+          h('button', { class: 'icon', title: 'Delete', onclick: () => { if (confirm(`Delete ${x.company}?`)) { xs.splice(i, 1); setDirty(); render() } } }, '✕'),
+        ),
+        h('div', { class: 'grid' },
+          text('Company', x, 'company'), text('Role', x, 'role'),
+          list('Description', x, 'description', { rows: 3 }),
+          list('Tags', x, 'tags', { comma: true, full: false }),
+          h('label', {}, h('span', {}, 'Linked project'),
+            h('select', { onchange: (e) => { x.project = e.target.value || null; setDirty() } }, projectOpts(x.project))),
+          h('div', { class: 'full row' },
+            h('button', { class: 'btn', onclick: async () => {
+              const [f] = await pickFiles('image/*'); if (!f) return
+              const old = x.logo
+              x.logo = await uploadImage(f, 'logos', 256, slug(x.company || 'logo') + '-' + uid())
+              if (old !== x.logo) forget(old)
+              setDirty(); render(); toast('Logo uploaded')
+            } }, 'Upload logo')),
+        ),
+      )
+    }),
+    h('button', { class: 'btn', onclick: () => {
+      xs.push({ company: '', logo: '', role: '', description: [], tags: [], project: null }); setDirty(); render()
+    } }, '+ Add experience'),
+  ]
+}
+
+function pageProject() {
+  const p = data.projects.find((x) => x.id === view.id)
+  if (!p) { view = { page: 'profile' }; return pageProfile() }
+  const dir = `projects/${p.id}`
+  const addImages = async (files) => {
+    if (!files.length) return
+    toast(`Uploading ${files.length} image${files.length > 1 ? 's' : ''}…`)
+    for (const f of files) p.images.push({ src: await uploadImage(f, dir, 1800), caption: caption(f.name) })
+    setDirty(); render(); toast('Images added')
+  }
+  return [
+    h('div', { class: 'row', style: 'justify-content:space-between' },
+      h('h2', {}, p.title || p.id),
+      h('div', { class: 'row' },
+        h('a', { href: `/#/projects/${p.id}`, target: '_blank' }, 'View page ↗'),
+        h('button', { class: 'btn', onclick: () => deleteProject(p) }, 'Delete project'))),
+    h('p', { class: 'hint' }, `URL: /#/projects/${p.id}`),
+    h('div', { class: 'card grid' },
+      text('Title', p, 'title', { after: renderNav }), text('Subtitle', p, 'subtitle'),
+      text('Summary', p, 'summary', { area: true, full: true, rows: 2, help: 'Shown on the project card.' }),
+      h('label', { class: 'check full' },
+        h('input', { type: 'checkbox', checked: p.nda, onchange: (e) => { p.nda = e.target.checked; setDirty(); renderNav() } }),
+        h('span', {}, 'Under NDA (shows "Images under NDA" and the talk-about-it note)')),
+      list('Tools / tags', p, 'tools', { comma: true }),
+    ),
+    h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('strong', {}, 'Stats'), h('span', { class: 'hint', style: 'margin:0' }, 'Up to 4 look best')),
+      ...p.stats.map((s, i) => h('div', { class: 'stat' },
+        h('input', { type: 'text', value: s.value, placeholder: 'Value', oninput: (e) => { s.value = e.target.value; setDirty() } }),
+        h('input', { type: 'text', value: s.label, placeholder: 'Label', oninput: (e) => { s.label = e.target.value; setDirty() } }),
+        h('button', { class: 'icon', onclick: () => { p.stats.splice(i, 1); setDirty(); render() } }, '✕'))),
+      h('button', { class: 'btn', onclick: () => { p.stats.push({ value: '', label: '' }); setDirty(); render() } }, '+ Add stat'),
+    ),
+    h('div', { class: 'card grid' },
+      text('Problem', p, 'problem', { area: true, full: true, rows: 4 }),
+      list('What I did', p, 'whatIDid', { rows: 6 }),
+      list('Engineering focus', p, 'focus', { rows: 4 }),
+      text('Results', p, 'results', { area: true, full: true, rows: 4 }),
+    ),
+    h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('strong', {}, `Images (${p.images.length})`),
+        h('span', { class: 'hint', style: 'margin:0' }, 'First image is the cover. Auto-converted to WebP, max 1800px.')),
+      h('div', { class: 'images' },
+        ...p.images.map((img, i) => h('div', { class: 'img-card' + (i === 0 ? ' cover' : '') },
+          h('img', { src: srcUrl(img.src), loading: 'lazy' }),
+          h('div', { class: 'body' },
+            i === 0 && h('div', { class: 'badge' }, 'Cover'),
+            h('input', { type: 'text', value: img.caption, placeholder: 'Caption', oninput: (e) => { img.caption = e.target.value; setDirty() } }),
+            h('div', { class: 'row' },
+              h('button', { class: 'icon', title: 'Move left', onclick: () => { move(p.images, i, -1); setDirty(); render() } }, '←'),
+              h('button', { class: 'icon', title: 'Move right', onclick: () => { move(p.images, i, 1); setDirty(); render() } }, '→'),
+              i > 0 && h('button', { class: 'icon', title: 'Make cover', onclick: () => { p.images.unshift(...p.images.splice(i, 1)); setDirty(); render() } }, '★'),
+              h('span', { class: 'spacer' }),
+              h('button', { class: 'icon', title: 'Remove', onclick: () => { p.images.splice(i, 1); forget(img.src); setDirty(); render() } }, '✕')),
+          )))),
+      h('div', { style: 'margin-top:12px' }, dropZone('Drop images here or click to upload', addImages)),
+    ),
+  ]
+}
+
+function pageOrder() {
+  const placed = new Set([...data.featured, ...data.others])
+  const hidden = data.projects.map((p) => p.id).filter((id) => !placed.has(id))
+  const title = (id) => data.projects.find((p) => p.id === id)?.title || id
+  const col = (name, arr, targets) => h('div', { class: 'card' },
+    h('div', { class: 'card-head' }, h('strong', {}, name)),
+    h('ul', {}, ...arr.map((id, i) => h('li', {},
+      h('span', {}, title(id)),
+      arr !== hidden && h('button', { class: 'icon', onclick: () => { move(arr, i, -1); setDirty(); render() } }, '↑'),
+      arr !== hidden && h('button', { class: 'icon', onclick: () => { move(arr, i, 1); setDirty(); render() } }, '↓'),
+      ...targets.map(([label, dest]) => h('button', { class: 'btn', style: 'padding:4px 8px', onclick: () => {
+        if (arr !== hidden) arr.splice(i, 1)
+        if (dest) dest.push(id)
+        setDirty(); render()
+      } }, label)),
+    ))),
+    !arr.length && h('p', { class: 'hint' }, 'Empty'))
+  return [
+    h('h2', {}, 'Project order'), h('p', { class: 'hint' }, 'Featured shows as big cards; Others as a list; Hidden projects are not linked from the home page.'),
+    h('div', { class: 'order' },
+      col('Featured', data.featured, [['→ Others', data.others], ['Hide', null]]),
+      col('Others', data.others, [['→ Featured', data.featured], ['Hide', null]]),
+      col('Hidden', hidden, [['→ Featured', data.featured], ['→ Others', data.others]]),
+    ),
+  ]
+}
+
+function pagePublish() {
+  const box = h('div', {}, h('p', { class: 'hint' }, 'Checking repository…'))
+  const msg = h('input', { type: 'text', style: 'flex:1;min-width:260px;width:auto', placeholder: 'What changed? e.g. "Add Kosua prototype photos"' })
+  const out = h('pre', { hidden: true })
+  const run = async (push) => {
+    if (dirty && !(await save())) return
+    out.hidden = false; out.textContent = push ? 'Committing and pushing…' : 'Committing…'
+    const r = await fetch(`${API}/publish`, { method: 'POST', body: JSON.stringify({ message: msg.value, push }) })
+    const j = await r.json()
+    out.textContent = r.ok ? j.log + (push ? '\n\nPushed. The live site updates in about a minute.' : '') : 'Error: ' + j.error
+    if (r.ok) { msg.value = ''; refresh() }
+  }
+  const refresh = async () => {
+    const r = await fetch(`${API}/git`); const g = await r.json()
+    box.innerHTML = ''
+    if (!r.ok) { box.append(h('div', { class: 'warn' }, g.error)); return }
+    box.append(
+      !g.safe && h('div', { class: 'warn' }, `Publishing is disabled: this folder must be the HenonH.github.io repo on branch main (found ${g.remote} on ${g.branch}).`),
+      h('p', { class: 'hint' }, `Remote: ${g.remote} · branch ${g.branch}`),
+      h('pre', {}, g.changes.length ? g.changes.join('\n') : 'No uncommitted changes.'),
+      h('div', { class: 'row', style: 'margin-top:12px' }, msg,
+        h('button', { class: 'btn', disabled: !g.safe, onclick: () => run(false) }, 'Commit only'),
+        h('button', { class: 'btn solid', disabled: !g.safe, onclick: () => run(true) }, 'Commit & push live')),
+    )
+  }
+  refresh()
+  return [
+    h('h2', {}, 'Commit & push'),
+    h('p', { class: 'hint' }, 'Saves first, then commits this portfolio folder. Push sends it to GitHub and redeploys henonh.github.io.'),
+    h('div', { class: 'card' }, box), out,
+    h('p', { class: 'hint' }, h('a', { href: 'https://github.com/HenonH/HenonH.github.io/actions', target: '_blank' }, 'Deploy status ↗'), ' · ',
+      h('a', { href: 'https://henonh.github.io', target: '_blank' }, 'Live site ↗')),
+  ]
+}
+
+/* ---------- project add / delete ---------- */
+function addProject() {
+  const title = prompt('Project title?'); if (!title) return
+  let id = slug(title) || 'project'
+  while (data.projects.some((p) => p.id === id)) id += '-2'
+  data.projects.push({ id, title, subtitle: '', summary: '', nda: false, tools: [], stats: [], problem: '', whatIDid: [], focus: [], results: '', images: [] })
+  data.others.push(id)
+  view = { page: 'project', id }; setDirty(); render()
+}
+function deleteProject(p) {
+  if (!confirm(`Delete project "${p.title}" and its images?`)) return
+  data.projects = data.projects.filter((x) => x !== p)
+  data.featured = data.featured.filter((id) => id !== p.id)
+  data.others = data.others.filter((id) => id !== p.id)
+  data.experience.forEach((x) => { if (x.project === p.id) x.project = null })
+  p.images.forEach((img) => forget(img.src))
+  view = { page: 'order' }; setDirty(); render()
+}
+
+/* ---------- save / load ---------- */
+async function save() {
+  const r = await fetch(`${API}/content`, { method: 'PUT', body: JSON.stringify({ content: data, deletes: pendingDeletes }) })
+  const j = await r.json()
+  if (!r.ok) { toast('Save failed: ' + j.error); return false }
+  pendingDeletes = []; setDirty(false); toast('Saved. The preview tab updates automatically.')
+  return true
+}
+$('#save').onclick = save
+$('#preview').onclick = () => window.open('/', 'portfolio-preview')
+window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save() } })
+window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault() })
+
+fetch(`${API}/content`).then((r) => r.json()).then((d) => { data = d; setDirty(false); render() })
+</script>
+</body>
+</html>

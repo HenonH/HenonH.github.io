@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+﻿import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
@@ -64,8 +64,24 @@ export default function ProjectPage() {
         />
       </motion.div>
 
-      {project.nda ? (
-        <div className="mt-12 space-y-10">
+      {project.stats.length > 0 && (
+        <Reveal className="mt-8 grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-4">
+          {project.stats.map((s) => (
+            <div key={s.label} className="border-b border-r border-white/10 p-4">
+              <div className="text-lg font-semibold text-white">{s.value}</div>
+              <div className="mt-1 text-xs text-neutral-500">{s.label}</div>
+            </div>
+          ))}
+        </Reveal>
+      )}
+
+      <div className="mt-12 space-y-10">
+        {project.problem && (
+          <Block label="Problem">
+            <p>{project.problem}</p>
+          </Block>
+        )}
+        {project.whatIDid.length > 0 && (
           <Block label="What I Did">
             <ul className="space-y-3">
               {project.whatIDid.map((item) => (
@@ -76,6 +92,24 @@ export default function ProjectPage() {
               ))}
             </ul>
           </Block>
+        )}
+        {project.focus.length > 0 && (
+          <Block label="Engineering Focus">
+            <div className="flex flex-wrap gap-1.5">
+              {project.focus.map((f) => (
+                <span key={f} className="border border-white/15 px-2.5 py-1 text-xs text-neutral-300">
+                  {f}
+                </span>
+              ))}
+            </div>
+          </Block>
+        )}
+        {project.results && (
+          <Block label="Results">
+            <p>{project.results}</p>
+          </Block>
+        )}
+        {project.nda && (
           <Reveal className="border-t border-white/10 pt-6">
             <p className="text-sm">{NDA_NOTE}</p>
             <a
@@ -85,49 +119,8 @@ export default function ProjectPage() {
               Ask me about it →
             </a>
           </Reveal>
-        </div>
-      ) : (
-        <>
-          {project.stats.length > 0 && (
-            <Reveal className="mt-8 grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-4">
-              {project.stats.map((s) => (
-                <div key={s.label} className="border-b border-r border-white/10 p-4">
-                  <div className="text-lg font-semibold text-white">{s.value}</div>
-                  <div className="mt-1 text-xs text-neutral-500">{s.label}</div>
-                </div>
-              ))}
-            </Reveal>
-          )}
-
-          <div className="mt-12 space-y-10">
-            <Block label="Problem">
-              <p>{project.problem}</p>
-            </Block>
-            <Block label="What I Did">
-              <ul className="space-y-3">
-                {project.whatIDid.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span className="mt-[0.7em] h-px w-3 shrink-0 bg-crimson" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Block>
-            <Block label="Engineering Focus">
-              <div className="flex flex-wrap gap-1.5">
-                {project.focus.map((f) => (
-                  <span key={f} className="border border-white/15 px-2.5 py-1 text-xs text-neutral-300">
-                    {f}
-                  </span>
-                ))}
-              </div>
-            </Block>
-            <Block label="Results">
-              <p>{project.results}</p>
-            </Block>
-          </div>
-        </>
-      )}
+        )}
+      </div>
 
       {project.images.length > 1 && (
         <section className="mt-16">
